@@ -25,16 +25,29 @@
       v = lib.replaceStrings [ "." ] [ "_" ];
     in
     {
-      packages = forSystems linux (pkgs: {
-        server = pkgs.callPackage ./server.nix {
-          neoforge =
-            nix-minecraft.legacyPackages.${pkgs.stdenv.hostPlatform.system}.neoforgeServers."neoforge-${v lock.minecraft}-${v lock.neoforge}";
-          pack = pkgs.callPackage ./pack.nix {
-            inherit lock;
-            side = "server";
-          };
-        };
-      });
+      packages =
+        lib.recursiveUpdate
+          (forSystems all (pkgs: {
+            client = pkgs.callPackage ./client.nix {
+              inherit lock;
+              pack = pkgs.callPackage ./pack.nix {
+                inherit lock;
+                side = "client";
+              };
+            };
+          }))
+          (
+            forSystems linux (pkgs: {
+              server = pkgs.callPackage ./server.nix {
+                neoforge =
+                  nix-minecraft.legacyPackages.${pkgs.stdenv.hostPlatform.system}.neoforgeServers."neoforge-${v lock.minecraft}-${v lock.neoforge}";
+                pack = pkgs.callPackage ./pack.nix {
+                  inherit lock;
+                  side = "server";
+                };
+              };
+            })
+          );
 
       nixosModules.default = import ./module.nix self;
 
