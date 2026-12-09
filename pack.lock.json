@@ -1683,7 +1683,7 @@
     {
       "file": "e4mc-neoforge-6.2.1.jar",
       "type": "mod",
-      "side": "both",
+      "side": "client",
       "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/B3hKbv2R/e4mc-neoforge-6.2.1.jar",
       "hash": "sha256-Qe4NGPr+OfdCJxKzQiSOv/vzkpEL240WDJKOV17bKfA=",
       "curseforge": {

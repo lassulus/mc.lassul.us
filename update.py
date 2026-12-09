@@ -29,6 +29,7 @@ UA = {"User-Agent": "github.com/lassulus/mc.lassul.us update.py"}
 # Corrections where the published side metadata is wrong, keyed by CurseForge project id.
 SIDE_OVERRIDES = {
     1056763: "both",  # New Classic Battle Towers: world gen, tagged Client-only on CurseForge
+    849519: "client",  # e4mc: opens a public tunnel for LAN-world sharing, useless on a dedicated server
 }
 
 
