@@ -9,9 +9,9 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       nix-minecraft,
-      ...
     }:
     let
       inherit (nixpkgs) lib;
@@ -34,6 +34,12 @@
             side = "server";
           };
         };
+      });
+
+      nixosModules.default = import ./module.nix self;
+
+      checks = forSystems linux (pkgs: {
+        server = pkgs.testers.runNixOSTest (import ./test.nix self);
       });
 
       formatter = forSystems all (pkgs: pkgs.nixfmt-tree);
