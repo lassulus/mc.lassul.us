@@ -60,7 +60,11 @@ writeShellApplication {
     cp --no-preserve=mode ${instanceCfg} "$inst/instance.cfg"
     cp --no-preserve=mode ${mmcPack} "$inst/mmc-pack.json"
     cd "$inst/minecraft"
-    ln -sfnT ${pack}/mods mods
+    # A real directory: FML only finds service mods (Sinytra Connector, Sodium)
+    # in mods/ when mods/ itself is not a symlink.
+    rm -rf mods
+    mkdir mods
+    ln -s ${pack}/mods/* mods/
     ln -sfnT ${pack}/datapacks datapacks
     cp -rT --no-preserve=mode ${pack}/config config
     cp -rT --no-preserve=mode ${pack}/configureddefaults configureddefaults

@@ -12,7 +12,11 @@ writeShellApplication {
   name = "airships-server";
   runtimeInputs = [ coreutils ];
   text = ''
-    ln -sfnT ${pack}/mods mods
+    # A real directory: FML only finds service mods (Sinytra Connector, Sodium)
+    # in mods/ when mods/ itself is not a symlink.
+    rm -rf mods
+    mkdir mods
+    ln -s ${pack}/mods/* mods/
     ln -sfnT ${pack}/datapacks datapacks
     mkdir -p config
     cp -rT --no-preserve=mode ${pack}/config config
