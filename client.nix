@@ -66,6 +66,11 @@ writeShellApplication {
     cp -rT --no-preserve=mode ${pack}/configureddefaults configureddefaults
     cp -rLT --no-preserve=mode ${pack}/resourcepacks resourcepacks
     [ -e servers.dat ] || cp --no-preserve=mode ${serversDat} servers.dat
-    exec ${lib.getExe prismlauncher} --dir "$data" --launch ${instance} --server mc.lassul.us "$@"
+    exec ${
+      if stdenv.hostPlatform.isDarwin then
+        "${prismlauncher}/Applications/PrismLauncher.app/Contents/MacOS/prismlauncher"
+      else
+        lib.getExe prismlauncher
+    } --dir "$data" --launch ${instance} --server mc.lassul.us "$@"
   '';
 }
